@@ -1,1 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronax.ink | Custom Tattoo Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Great+Vibes&family=Sacramento&family=Parisienne&family=Tangerine:wght@700&family=Pirata+One&family=Special+Elite&family=Permanent+Marker&family=Cinzel&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--ink:#f5f5f5;--card:#141414;--line:#333}
+.light{--bg:#f7f7f7;--ink:#0b0b0b;--card:#fff;--line:#ccc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding-bottom:80px;background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',serif;overflow-x:hidden;transition:.4s}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Dancing Script',cursive;text-align:center;line-height:1.2;margin:0 0 18px}
+h1{font-size:clamp(4rem,21vw,8rem);animation:glow 3s infinite alternate}
+h2{font-size:2.8rem}
+@keyframes glow{to{text-shadow:0 0 28px #888}}
+#loader{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-content:center;font:3.5rem 'Great Vibes',cursive;animation:bye .6s 1.6s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ink);z-index:11}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:18px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.logo{height:40px;width:40px;border-radius:50%;object-fit:cover}
+button,.btn{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:40px;padding:11px 22px;font:600 1rem 'Cormorant Garamond',serif;cursor:pointer}
+.solid{background:var(--ink);color:var(--bg)}
+header{position:relative;min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+header>*:not(canvas){position:relative}
+.big{height:130px;width:130px;border:2px solid var(--ink)}
+.strip{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--bg);font:2rem 'Sacramento',cursive;padding:6px}
+.strip span{display:inline-block;animation:move 20s linear infinite}
+@keyframes move{to{transform:translateX(-100%)}}
+section{max-width:720px;margin:auto;padding:80px 20px 0;scroll-margin-top:50px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shot{aspect-ratio:1;background:var(--card);border:2px solid #fff;box-shadow:0 0 8px #fff,0 0 20px #fff8;overflow:hidden;cursor:pointer}
+.light .shot{border-color:#000;box-shadow:none}
+.shot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:.5s}
+.shot:hover img,.shot:active img{filter:none;transform:scale(1.08)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+input,select,textarea{width:100%;margin:7px 0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+#preview{font-size:3rem;line-height:1.3;min-height:120px;display:grid;place-content:center;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.cert{width:100%;border:2px solid var(--ink);cursor:pointer}
+.step{border-left:2px solid var(--ink);padding:0 0 18px 18px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+.fade{opacity:0;transform:translateY(40px);transition:.8s}
+.show{opacity:1;transform:none}
+dialog{border:0;background:none;padding:0;text-align:center}
+dialog::backdrop{background:#000e}
+dialog img{max-width:90vw;max-height:75vh;display:block;margin:auto}
+dialog button{color:#fff;border-color:#fff;margin:8px}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:10px;padding:10px;background:var(--bg);border-top:1px solid var(--line)}
+.bar a{flex:1;text-align:center}
+</style>
+</head>
+<body>
+<div id="loader">Ronax.ink</div>
+<div id="progress"></div>
 
+<nav>
+<img class="logo" src="logo.png" alt="Logo" onerror="this.remove()">
+<a href="#work">Work</a><a href="#letter">Lettering</a><a href="#certs">Certificates</a><a href="#book">Book</a><a href="#faq">FAQ</a>
+<button id="theme" aria-label="Switch theme">◐</button>
+</nav>
+
+<header>
+<canvas id="dots"></canvas>
+<img class="logo big" src="logo.png" alt="Ronax.ink logo" onerror="this.remove()">
+<h1>Ronax.ink</h1>
+<p>Stories written on skin<br>Your City · By appointment</p>
+<a class="btn solid" href="#book">Book your ink</a>
+</header>
+
+<div class="strip"><span>Fine Line ✦ Lettering ✦ Cover-ups ✦ Minimal ✦ Custom ✦ Fine Line ✦ Lettering ✦ Cover-ups ✦</span></div>
+
+<section id="work" class="fade">
+<h2>The Gallery</h2>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="letter" class="fade">
+<h2>Try your lettering</h2>
+<div class="box">
+<select id="type" aria-label="Tattoo type"><option>Name</option><option>Initials</option><option>Quote</option><option>Date</option><option>Mantra</option><option>Couple</option><option>Memorial</option></select>
+<input id="word" placeholder="Type your text" maxlength="40">
+<div id="preview">Your word</div>
+<div class="chips" id="fonts"></div>
+<button class="solid" id="sendWord">Send this to Ronax</button>
+</div>
+</section>
+
+<section id="idea" class="fade">
+<h2>No idea yet?</h2>
+<div class="box">
+<p id="spin">Tap to get one</p>
+<button id="spinBtn">Spin an idea ✦</button>
+</div>
+</section>
+
+<section id="certs" class="fade">
+<h2>Certifications</h2>
+<div class="grid">
+<img class="cert" src="cert1.jpg" alt="Certificate 1">
+<img class="cert" src="cert2.jpg" alt="Certificate 2">
+</div>
+</section>
+
+<section class="fade">
+<h2>How it works</h2>
+<div class="step"><b>1. Share your idea</b><br>Send size, placement and references.</div>
+<div class="step"><b>2. Design and price</b><br>Approve both before we start.</div>
+<div class="step"><b>3. Get inked</b><br>New sterile needle and fresh gloves.</div>
+<div class="step"><b>4. Heal well</b><br>Follow your aftercare instructions.</div>
+</section>
+
+<section id="book" class="fade">
+<h2>Book a session</h2>
+<form class="box" id="form">
+<input id="name" placeholder="Your name" required>
+<select id="style" aria-label="Style"><option>Fine line</option><option>Lettering</option><option>Cover-up</option><option>Minimal</option><option>Custom</option></select>
+<input id="size" placeholder="Size and body placement" required>
+<input id="date" type="date" aria-label="Preferred date" required>
+<textarea id="note" rows="3" placeholder="Your idea"></textarea>
+<button class="solid">Send on WhatsApp</button>
+</form>
+</section>
+
+<section id="faq" class="fade">
+<h2>Questions</h2>
+<details><summary>What is the price?</summary><p>Starts at ₹___, based on size and detail.</p></details>
+<details><summary>Can you cover an old tattoo?</summary><p>Often, yes. Send a clear photo first.</p></details>
+<details><summary>Age limit?</summary><p>18 and above only.</p></details>
+</section>
+
+<dialog id="viewer">
+<img id="full" alt="Tattoo">
+<button id="prev">‹ Prev</button><button id="close">Close</button><button id="next">Next ›</button>
+</dialog>
+
+<div class="bar">
+<a class="btn" id="call">Call</a>
+<a class="btn solid" id="chat">WhatsApp</a>
+</div>
+
+<script>
+const PHONE = "91XXXXXXXXXX";
+const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
+const send = t => location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+$("call").href = `tel:+${PHONE}`;
+$("chat").href = `https://wa.me/${PHONE}`;
+
+let now = 1;
+const view = n => { now = (n + 5) % 6 + 1; $("full").src = `photo${now}.jpg`; };
+for (let i = 1; i <= 6; i++) {
+  const d = document.createElement("div");
+  d.className = "shot";
+  d.innerHTML = `<img src="photo${i}.jpg" alt="Tattoo ${i}">`;
+  d.onclick = () => { view(i); $("viewer").showModal(); };
+  $("grid").append(d);
+}
+$("prev").onclick = () => view(now - 1);
+$("next").onclick = () => view(now + 1);
+$("close").onclick = () => $("viewer").close();
+all(".cert").forEach(c => c.onclick = () => { $("full").src = c.src; $("viewer").showModal(); });
+
+$("theme").onclick = () => document.body.classList.toggle("light");
+
+const fonts = {Flow: "Dancing Script", Royal: "Great Vibes", Thin: "Sacramento", Elegant: "Parisienne", Feather: "Tangerine", Gothic: "Pirata One", Typewriter: "Special Elite", Graffiti: "Permanent Marker", Roman: "Cinzel", Classic: "Cormorant Garamond"};
+let chosen = "Flow";
+$("preview").style.fontFamily = fonts[chosen];
+for (const [label, family] of Object.entries(fonts)) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => { chosen = label; $("preview").style.fontFamily = `'${family}'`; };
+  $("fonts").append(b);
+}
+$("word").oninput = e => $("preview").textContent = e.target.value || "Your word";
+$("sendWord").onclick = () => send(`Hi Ronax.ink, I want a ${$("type").value} tattoo: "${$("preview").textContent}" in ${chosen} style.`);
+
+const ideas = ["A tiny mountain line", "Your pet in fine line", "A loved one's initials", "A crescent moon and stars", "A single-line rose", "A meaningful date"];
+$("spinBtn").onclick = () => $("spin").textContent = ideas[Math.floor(Math.random() * ideas.length)];
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  send(`Hi Ronax.ink! I'm ${$("name").value}.\nStyle: ${$("style").value}\nSize/placement: ${$("size").value}\nDate: ${$("date").value}\nIdea: ${$("note").value}`);
+};
+
+const watch = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")));
+all(".fade").forEach(el => watch.observe(el));
+onscroll = () => $("progress").style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + "%";
+
+const c = $("dots"), g = c.getContext("2d");
+c.width = innerWidth; c.height = innerHeight;
+const dots = Array.from({length: 60}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, s: Math.random() * 2 + .5}));
+(function draw() {
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = "#888";
+  dots.forEach(p => { p.y = (p.y + p.s / 4) % c.height; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 7); g.fill(); });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
