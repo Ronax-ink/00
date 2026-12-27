@@ -3,108 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ronax.ink | Tattoo Artist</title>
-<meta name="description" content="Ronax.ink custom tattoos. Book on WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<title>Ronax.ink | Custom Tattoo Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--ink:#f4f4f4;--mute:#999;--line:#333}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',serif;overflow-x:hidden}
-a{color:var(--ink);text-decoration:none}
-h1,h2{font-family:'Dancing Script',cursive;font-weight:500;line-height:1.2;margin:0 0 16px;text-align:center}
-h1{font-size:clamp(4rem,21vw,8rem);text-shadow:0 0 30px #fff5}
-h2{font-size:3rem}
-nav{position:fixed;top:0;width:100%;display:flex;justify-content:center;gap:32px;padding:14px;background:#0a0a0acc;backdrop-filter:blur(8px);z-index:5;letter-spacing:3px;font-size:.8rem;text-transform:uppercase}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:radial-gradient(circle,#262626,#0a0a0a 70%)}
-.small{letter-spacing:5px;text-transform:uppercase;font-size:.8rem;color:var(--mute)}
-.btn{display:inline-block;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:14px 34px;border-radius:40px;font:600 1rem 'Cormorant Garamond',serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.3s}
-.btn:hover,.btn:active{background:var(--ink);color:var(--bg)}
-.strip{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--bg);padding:8px 0;font:700 1.5rem 'Dancing Script',cursive}
-.strip div{display:inline-block;animation:move 18s linear infinite}
-@keyframes move{to{transform:translateX(-50%)}}
-section{max-width:700px;margin:auto;padding:80px 22px 0;scroll-margin-top:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);border:1px solid var(--line);border-radius:120px 120px 4px 4px;cursor:pointer;transition:.4s}
-.grid img:hover{filter:none;transform:translateY(-5px)}
-form{display:grid;gap:14px;text-align:center}
-input,select,textarea{width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;color-scheme:dark}
-details{border-bottom:1px solid var(--line);padding:16px 0}
+body{margin:0;padding-bottom:70px;background:#0a0a0a;color:#f4f4f4;font:19px/1.6 'Cormorant Garamond',serif}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:'Dancing Script',cursive;text-align:center;margin:0 0 16px;line-height:1.2}
+h1{font-size:clamp(3.8rem,20vw,7rem)}
+h2{font-size:2.6rem}
+nav{position:sticky;top:0;background:#0a0a0a;display:flex;justify-content:center;gap:28px;padding:14px;border-bottom:1px solid #333}
+header{min-height:80svh;display:grid;place-content:center;text-align:center;padding:20px;background:radial-gradient(circle,#2a2a2a,#0a0a0a 70%)}
+section{max-width:700px;margin:auto;padding:70px 20px 0;scroll-margin-top:30px}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.card{flex:0 0 70%;max-width:260px;scroll-snap-align:start;border:1px solid #444;border-radius:140px 140px 8px 8px;overflow:hidden;text-align:center}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);background:#222}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.why div{border:1px solid #333;border-radius:8px;padding:18px 8px}
+details{border-bottom:1px solid #333;padding:16px 0}
 summary{cursor:pointer;font-weight:600}
-footer{text-align:center;padding:80px 20px 40px;font:500 2rem 'Dancing Script',cursive}
-.fade{opacity:0;transform:translateY(30px);transition:.8s}
-.show{opacity:1;transform:none}
-dialog{border:0;padding:0;background:none;max-width:94vw}
-dialog img{max-width:100%;max-height:85vh}
-dialog::backdrop{background:#000e}
+.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;background:#0a0a0a;border-top:1px solid #333}
+.bar a{margin:10px;padding:10px;text-align:center;border:1px solid #fff;border-radius:40px;font-weight:600}
+.bar a:last-child{background:#fff;color:#000}
 </style>
 </head>
 <body>
-<nav><a href="#work">Work</a><a href="#book">Book</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#styles">Styles</a><a href="#why">Why me</a><a href="#faq">FAQ</a></nav>
 
-<header class="hero">
-<p class="small">Custom tattoo artist</p>
+<header>
 <h1>Ronax.ink</h1>
-<p>Stories, written on skin.<br>Your City · By appointment</p>
-<a class="btn" href="#book">Book now</a>
+<p>Your skin. Your story. My ink.<br>Custom tattoos in Your City</p>
 </header>
 
-<div class="strip"><div>Fine Line ✦ Lettering ✦ Cover-ups ✦ Custom ✦&nbsp;</div><div>Fine Line ✦ Lettering ✦ Cover-ups ✦ Custom ✦&nbsp;</div></div>
+<section id="styles">
+<h2>Choose your style</h2>
+<div class="row">
+<a class="card" data-style="Fine line"><img src="photo1.jpg" alt="Fine line tattoo"><p>Fine line</p></a>
+<a class="card" data-style="Lettering"><img src="photo2.jpg" alt="Lettering tattoo"><p>Lettering</p></a>
+<a class="card" data-style="Cover-up"><img src="photo3.jpg" alt="Cover-up tattoo"><p>Cover-up</p></a>
+<a class="card" data-style="Custom"><img src="photo4.jpg" alt="Custom tattoo"><p>Custom</p></a>
+</div>
+<p style="text-align:center">Swipe, then tap a style to enquire.</p>
+</section>
 
-<section id="work" class="fade">
-<h2>The Gallery</h2>
-<div class="grid">
-<img src="photo1.jpg" alt="Tattoo 1">
-<img src="photo2.jpg" alt="Tattoo 2">
-<img src="photo3.jpg" alt="Tattoo 3">
-<img src="photo4.jpg" alt="Tattoo 4">
+<section id="why">
+<h2>Why Ronax</h2>
+<div class="why">
+<div>Designs made for you</div>
+<div>New needle every client</div>
+<div>Clear price before we start</div>
+<div>Aftercare guidance</div>
 </div>
 </section>
 
-<section id="book" class="fade">
-<h2>Book your ink</h2>
-<form id="form">
-<input id="name" placeholder="Your name" required>
-<select id="style" aria-label="Style"><option>Fine line</option><option>Lettering</option><option>Cover-up</option><option>Custom design</option></select>
-<input id="size" placeholder="Size and body placement" required>
-<input id="date" type="date" aria-label="Preferred date" required>
-<textarea id="idea" rows="3" placeholder="Tell me your idea"></textarea>
-<button class="btn">Send on WhatsApp</button>
-</form>
-</section>
-
-<section id="faq" class="fade">
-<h2>Good to know</h2>
-<details><summary>What is the price?</summary><p>Starts at ₹___, depending on size and detail.</p></details>
-<details><summary>Is it hygienic?</summary><p>A new sterile needle and fresh gloves for every client.</p></details>
-<details><summary>How do I care for it?</summary><p>Keep it clean, don't scratch, and follow the aftercare given at your session.</p></details>
+<section id="faq">
+<h2>Questions</h2>
+<details><summary>How much does it cost?</summary><p>Starts at ₹___, based on size, detail and placement.</p></details>
+<details><summary>Does it hurt?</summary><p>There is some pain, and it varies by person and body part.</p></details>
+<details><summary>Can you cover an old tattoo?</summary><p>Often, yes. Send a clear photo first.</p></details>
 <details><summary>Age limit?</summary><p>18 and above only.</p></details>
 </section>
 
-<footer>Ronax.ink</footer>
-<dialog id="box" onclick="this.close()"><img id="big" alt="Enlarged tattoo"></dialog>
+<div class="bar">
+<a id="call">Call</a>
+<a id="chat">WhatsApp</a>
+</div>
 
 <script>
 const PHONE = "91XXXXXXXXXX";
-const $ = id => document.getElementById(id);
-
-const seen = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")));
-document.querySelectorAll(".fade").forEach(el => seen.observe(el));
-
-document.querySelectorAll(".grid img").forEach(img => img.onclick = () => {
-  $("big").src = img.src;
-  $("box").showModal();
-});
-
-$("form").onsubmit = e => {
-  e.preventDefault();
-  const msg = `Hi Ronax.ink! I'm ${$("name").value}.
-Style: ${$("style").value}
-Size/placement: ${$("size").value}
-Date: ${$("date").value}
-Idea: ${$("idea").value}`;
-  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-};
+const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+document.getElementById("call").href = `tel:+${PHONE}`;
+document.getElementById("chat").href = wa("Hi Ronax.ink, I want to book a tattoo.");
+document.querySelectorAll(".card").forEach(c => c.href = wa(`Hi Ronax.ink, I'm interested in a ${c.dataset.style} tattoo.`));
 </script>
 </body>
 </html>
