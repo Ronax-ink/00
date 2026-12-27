@@ -5,85 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ronax.ink | Tattoo Artist</title>
 <meta name="description" content="Ronax.ink custom tattoos. Book on WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#120d27;--ink:#eeebfc;--accent:#ad9bff;--card:#221a45}
+:root{--bg:#0a0a0a;--ink:#f4f4f4;--mute:#999;--line:#333}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,sans-serif}
-nav{position:sticky;top:0;background:var(--bg);display:flex;justify-content:center;gap:24px;padding:12px;border-bottom:1px solid var(--card)}
-a{color:var(--accent);text-decoration:none;font-weight:700}
-main{max-width:680px;margin:auto;padding:0 20px 60px}
-section{padding-top:56px;scroll-margin-top:30px}
-h1,h2{font-family:'Pirata One',serif;font-weight:400;color:var(--accent);line-height:1.1;margin:0 0 14px}
-h1{font-size:clamp(4rem,20vw,7rem)}
-h2{font-size:2.3rem}
-.btn{display:inline-block;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:14px 24px;font:700 1rem Karla,sans-serif;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--card)}
-form{display:grid;gap:12px}
-input,select,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:6px;border:1px solid var(--accent);background:var(--card);color:var(--ink);font:inherit}
-details{background:var(--card);border-radius:8px;padding:14px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',serif;overflow-x:hidden}
+a{color:var(--ink);text-decoration:none}
+h1,h2{font-family:'Dancing Script',cursive;font-weight:500;line-height:1.2;margin:0 0 16px;text-align:center}
+h1{font-size:clamp(4rem,21vw,8rem);text-shadow:0 0 30px #fff5}
+h2{font-size:3rem}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:center;gap:32px;padding:14px;background:#0a0a0acc;backdrop-filter:blur(8px);z-index:5;letter-spacing:3px;font-size:.8rem;text-transform:uppercase}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:radial-gradient(circle,#262626,#0a0a0a 70%)}
+.small{letter-spacing:5px;text-transform:uppercase;font-size:.8rem;color:var(--mute)}
+.btn{display:inline-block;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:14px 34px;border-radius:40px;font:600 1rem 'Cormorant Garamond',serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover,.btn:active{background:var(--ink);color:var(--bg)}
+.strip{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--bg);padding:8px 0;font:700 1.5rem 'Dancing Script',cursive}
+.strip div{display:inline-block;animation:move 18s linear infinite}
+@keyframes move{to{transform:translateX(-50%)}}
+section{max-width:700px;margin:auto;padding:80px 22px 0;scroll-margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1);border:1px solid var(--line);border-radius:120px 120px 4px 4px;cursor:pointer;transition:.4s}
+.grid img:hover{filter:none;transform:translateY(-5px)}
+form{display:grid;gap:14px;text-align:center}
+input,select,textarea{width:100%;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;color-scheme:dark}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+footer{text-align:center;padding:80px 20px 40px;font:500 2rem 'Dancing Script',cursive}
+.fade{opacity:0;transform:translateY(30px);transition:.8s}
+.show{opacity:1;transform:none}
+dialog{border:0;padding:0;background:none;max-width:94vw}
+dialog img{max-width:100%;max-height:85vh}
+dialog::backdrop{background:#000e}
 </style>
 </head>
 <body>
 <nav><a href="#work">Work</a><a href="#book">Book</a><a href="#faq">FAQ</a></nav>
-<main>
 
-<section>
+<header class="hero">
+<p class="small">Custom tattoo artist</p>
 <h1>Ronax.ink</h1>
-<p>Custom tattoo artist in Your City. Your idea, drawn for you.</p>
-<a class="btn" href="#book">Book your tattoo</a>
-</section>
+<p>Stories, written on skin.<br>Your City · By appointment</p>
+<a class="btn" href="#book">Book now</a>
+</header>
 
-<section id="work">
-<h2>My work</h2>
+<div class="strip"><div>Fine Line ✦ Lettering ✦ Cover-ups ✦ Custom ✦&nbsp;</div><div>Fine Line ✦ Lettering ✦ Cover-ups ✦ Custom ✦&nbsp;</div></div>
+
+<section id="work" class="fade">
+<h2>The Gallery</h2>
 <div class="grid">
-<img src="photo1.jpg" alt="Tattoo by Ronax.ink 1" loading="lazy">
-<img src="photo2.jpg" alt="Tattoo by Ronax.ink 2" loading="lazy">
-<img src="photo3.jpg" alt="Tattoo by Ronax.ink 3" loading="lazy">
-<img src="photo4.jpg" alt="Tattoo by Ronax.ink 4" loading="lazy">
+<img src="photo1.jpg" alt="Tattoo 1">
+<img src="photo2.jpg" alt="Tattoo 2">
+<img src="photo3.jpg" alt="Tattoo 3">
+<img src="photo4.jpg" alt="Tattoo 4">
 </div>
 </section>
 
-<section id="book">
-<h2>Book a tattoo</h2>
+<section id="book" class="fade">
+<h2>Book your ink</h2>
 <form id="form">
 <input id="name" placeholder="Your name" required>
-<select id="style">
-<option>Fine line</option>
-<option>Lettering</option>
-<option>Cover-up</option>
-<option>Custom design</option>
-</select>
+<select id="style" aria-label="Style"><option>Fine line</option><option>Lettering</option><option>Cover-up</option><option>Custom design</option></select>
 <input id="size" placeholder="Size and body placement" required>
 <input id="date" type="date" aria-label="Preferred date" required>
-<textarea id="idea" rows="3" placeholder="Describe your idea"></textarea>
+<textarea id="idea" rows="3" placeholder="Tell me your idea"></textarea>
 <button class="btn">Send on WhatsApp</button>
 </form>
 </section>
 
-<section id="faq">
-<h2>FAQ</h2>
-<details><summary>What is the price?</summary><p>Starts at ₹___. It depends on size and detail.</p></details>
+<section id="faq" class="fade">
+<h2>Good to know</h2>
+<details><summary>What is the price?</summary><p>Starts at ₹___, depending on size and detail.</p></details>
 <details><summary>Is it hygienic?</summary><p>A new sterile needle and fresh gloves for every client.</p></details>
-<details><summary>How do I care for it?</summary><p>Keep it clean, don't scratch or pick, and follow the aftercare given at your session.</p></details>
-<details><summary>Is there an age limit?</summary><p>Tattoos are for people aged 18 and above.</p></details>
+<details><summary>How do I care for it?</summary><p>Keep it clean, don't scratch, and follow the aftercare given at your session.</p></details>
+<details><summary>Age limit?</summary><p>18 and above only.</p></details>
 </section>
 
-</main>
+<footer>Ronax.ink</footer>
+<dialog id="box" onclick="this.close()"><img id="big" alt="Enlarged tattoo"></dialog>
+
 <script>
 const PHONE = "91XXXXXXXXXX";
-document.getElementById("form").addEventListener("submit", e => {
-  e.preventDefault();
-  const v = id => document.getElementById(id).value;
-  const msg = `Hi Ronax.ink! I'm ${v("name")}.
-Style: ${v("style")}
-Size/placement: ${v("size")}
-Date: ${v("date")}
-Idea: ${v("idea")}`;
-  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+const $ = id => document.getElementById(id);
+
+const seen = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add("show")));
+document.querySelectorAll(".fade").forEach(el => seen.observe(el));
+
+document.querySelectorAll(".grid img").forEach(img => img.onclick = () => {
+  $("big").src = img.src;
+  $("box").showModal();
 });
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const msg = `Hi Ronax.ink! I'm ${$("name").value}.
+Style: ${$("style").value}
+Size/placement: ${$("size").value}
+Date: ${$("date").value}
+Idea: ${$("idea").value}`;
+  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+};
 </script>
 </body>
 </html>
