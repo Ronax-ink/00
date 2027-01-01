@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="egxX1qXzSyf6zItxTSh-jbEIgqsJICJCq6bm27NdL38" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ronax.ink | Custom Tattoo Artist</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Great+Vibes&family=Sacramento&family=Parisienne&family=Tangerine:wght@700&family=Pirata+One&family=Special+Elite&family=Permanent+Marker&family=Cinzel&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -11,17 +11,22 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding-bottom:80px;background:var(--bg);color:var(--ink);font:19px/1.6 'Cormorant Garamond',serif;overflow-x:hidden}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 h1,h2{font-family:'Dancing Script',cursive;text-align:center;line-height:1.2;margin:0 0 18px}
-h1{font-size:clamp(4rem,21vw,8rem);text-shadow:0 0 24px #888}
+h1{font-size:clamp(4rem,21vw,8rem);animation:glow 3s infinite alternate}
 h2{font-size:2.8rem}
+@keyframes glow{to{text-shadow:0 0 28px #888}}
+#loader{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:grid;place-content:center;font:3.5rem 'Great Vibes',cursive;animation:bye .6s 1.5s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
 nav{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:18px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
-nav a,.bar a,.btn{text-decoration:none}
 .logo{height:40px;width:40px;border-radius:50%;object-fit:cover}
 .big{height:130px;width:130px;border:2px solid var(--ink)}
 button,.btn{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:40px;padding:11px 22px;font:600 1rem 'Cormorant Garamond',serif;cursor:pointer}
 .solid{background:var(--ink);color:var(--bg)}
 header{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle,var(--card),var(--bg) 70%)}
+.strip{overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--bg);font:2rem 'Sacramento',cursive;padding:6px}
+.strip span{display:inline-block;animation:move 20s linear infinite}
+@keyframes move{to{transform:translateX(-100%)}}
 section{max-width:720px;margin:auto;padding:80px 20px 0;scroll-margin-top:50px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .shot{width:100%;aspect-ratio:1;object-fit:cover;background:var(--card);border:2px solid #fff;box-shadow:0 0 8px #fff,0 0 20px #fff8;filter:grayscale(1);cursor:pointer}
@@ -33,14 +38,16 @@ input,select,textarea{width:100%;margin:7px 0;padding:13px;border:1px solid var(
 #preview{font-size:3rem;line-height:1.3;min-height:120px;overflow-wrap:anywhere}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:600}
-dialog{border:0;padding:0;background:none}
+dialog{border:0;padding:0;background:none;text-align:center}
 dialog::backdrop{background:#000e}
-dialog img{max-width:90vw;max-height:85vh}
+dialog img{display:block;max-width:90vw;max-height:75vh;margin:auto}
+dialog button{color:#fff;border-color:#fff;margin:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:10px;padding:10px;background:var(--bg);border-top:1px solid var(--line)}
 .bar a{flex:1;text-align:center}
 </style>
 </head>
 <body>
+<div id="loader">Ronax.ink</div>
 <nav>
 <img class="logo" src="logo.png" alt="Logo">
 <a href="#work">Work</a><a href="#styles">Styles</a><a href="#letter">Lettering</a><a href="#certs">Certificates</a><a href="#ai">Ask AI</a><a href="#book">Book</a>
@@ -50,31 +57,19 @@ dialog img{max-width:90vw;max-height:85vh}
 <header>
 <img class="logo big" src="logo.png" alt="Ronax.ink logo">
 <h1>Ronax.ink</h1>
-<p>Stories written on skin<br>Your City · By appointment</p>
+<p>Stories written on skin<br><span class="city"></span> · By appointment</p>
 <a class="btn solid" href="#book">Book your ink</a>
 </header>
+<div class="strip"><span>Fine Line ✦ Lettering ✦ Cover-ups ✦ Geometric ✦ Custom ✦ Fine Line ✦ Lettering ✦ Cover-ups ✦</span></div>
 
-<section id="work">
-<h2>The Gallery</h2>
-<div class="grid">
-<img class="shot" src="photo1.jpg" alt="Tattoo 1">
-<img class="shot" src="photo2.jpg" alt="Tattoo 2">
-<img class="shot" src="photo3.jpg" alt="Tattoo 3">
-<img class="shot" src="photo4.jpg" alt="Tattoo 4">
-<img class="shot" src="photo5.jpg" alt="Tattoo 5">
-<img class="shot" src="photo6.jpg" alt="Tattoo 6">
-</div>
-</section>
-
-<section id="styles">
-<h2>Tattoo styles</h2>
-<div class="chips" id="cats"></div>
-</section>
+<section id="work"><h2>The Gallery</h2><div class="grid" id="grid"></div></section>
+<section id="styles"><h2>Tattoo styles</h2><div class="chips" id="cats"></div></section>
 
 <section id="letter">
 <h2>Try your lettering</h2>
 <div class="box">
-<input id="word" placeholder="Name, quote or date" maxlength="40">
+<select id="type" aria-label="Tattoo type"><option>Name</option><option>Initials</option><option>Quote</option><option>Date</option><option>Mantra</option><option>Memorial</option></select>
+<input id="word" placeholder="Type your text" maxlength="40">
 <div id="preview">Your word</div>
 <div class="chips" id="fonts"></div>
 <button class="solid" id="sendWord">Send this to Ronax</button>
@@ -82,26 +77,29 @@ dialog img{max-width:90vw;max-height:85vh}
 </section>
 
 <section>
+<h2>No idea yet?</h2>
+<div class="box"><p id="spin">Tap to get one</p><button id="spinBtn">Spin an idea ✦</button></div>
+</section>
+
+<section>
 <h2>Meet the artist</h2>
-<div class="box">
-<img class="logo big" src="artist.jpg" alt="The artist">
-<p>I'm the artist behind Ronax.ink. Every design starts with your story.</p>
-</div>
+<div class="box"><img class="logo big" src="artist.jpg" alt="The artist"><p>Every design starts with your story.</p></div>
 </section>
 
 <section id="certs">
 <h2>Certifications</h2>
-<div class="grid">
-<img class="shot" src="cert1.jpg" alt="Certificate 1">
-<img class="shot" src="cert2.jpg" alt="Certificate 2">
-</div>
+<div class="grid"><img class="shot" src="cert1.jpg" alt="Certificate 1"><img class="shot" src="cert2.jpg" alt="Certificate 2"></div>
 </section>
 
+<section id="offerBox" hidden><h2>Offer</h2><div class="box" id="offer"></div></section>
+<section id="reviewBox" hidden><h2>Client words</h2><div class="box" id="review"></div></section>
+
 <section>
-<h2>Aftercare</h2>
-<details><summary>First days</summary><p>Follow your artist's wrap instructions. Wash gently with clean hands and pat dry.</p></details>
-<details><summary>While healing</summary><p>Don't scratch, soak or sunbathe it. See a doctor for spreading redness, pus or fever.</p></details>
-<details><summary>Price and age</summary><p>Starts at ₹___. For ages 18 and above only.</p></details>
+<h2>Good to know</h2>
+<details><summary>What is the price?</summary><p>Starts at ₹<span id="price"></span>, based on size and detail.</p></details>
+<details><summary>How does booking work?</summary><p>Share your idea, approve the design and price, then pick a date.</p></details>
+<details><summary>Aftercare</summary><p>Follow your artist's instructions. Don't scratch or soak it. See a doctor for spreading redness, pus or fever.</p></details>
+<details><summary>Age limit?</summary><p>18 and above only.</p></details>
 </section>
 
 <section id="ai">
@@ -126,17 +124,24 @@ dialog img{max-width:90vw;max-height:85vh}
 <p style="text-align:center">© Ronax.ink · <a href="https://instagram.com/ronax.ink">Instagram</a> · <a href="https://www.google.com/maps/search/?api=1&query=Ronax.ink">Maps</a></p>
 </section>
 
-<dialog id="viewer" onclick="this.close()"><img id="full" alt="Enlarged view"></dialog>
-
-<div class="bar">
-<a class="btn" id="call">Call</a>
-<a class="btn solid" id="chat">WhatsApp</a>
-</div>
+<dialog id="viewer">
+<img id="full" alt="Enlarged view">
+<button id="prev">‹ Prev</button><button id="close">Close</button><button id="next">Next ›</button>
+</dialog>
+<div class="bar"><a class="btn" id="call">Call</a><a class="btn solid" id="chat">WhatsApp</a></div>
 
 <script>
+// ===== SETTINGS: edit only these =====
 const PHONE = "91XXXXXXXXXX";
-const AI_URL = "https://const AI_URL = "https://ronax-ai.yourname.workers.dev";.workers.dev";
+const AI_URL = "https://ronax-ai.ronakkhakhrodiyatatto.workers.dev";
+const CITY = "Your City";
+const PRICE = "___";
+const OFFER = "";   // leave empty to hide
+const REVIEW = "";  // real review only
+// =====================================
+
 const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
 const send = t => location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 const chip = (box, label, action) => {
   const b = document.createElement("button");
@@ -144,14 +149,24 @@ const chip = (box, label, action) => {
   b.onclick = action;
   $(box).append(b);
 };
+
+all(".city").forEach(e => e.textContent = CITY);
+$("price").textContent = PRICE;
+if (OFFER) { $("offer").textContent = OFFER; $("offerBox").hidden = false; }
+if (REVIEW) { $("review").textContent = REVIEW; $("reviewBox").hidden = false; }
 $("call").href = `tel:+${PHONE}`;
 $("chat").href = `https://wa.me/${PHONE}`;
 $("theme").onclick = () => document.body.classList.toggle("light");
 
-document.querySelectorAll(".shot").forEach(img => img.onclick = () => {
-  $("full").src = img.src;
-  $("viewer").showModal();
-});
+for (let i = 1; i <= 6; i++)
+  $("grid").insertAdjacentHTML("beforeend", `<img class="shot" src="photo${i}.jpg" alt="Tattoo ${i}">`);
+const shots = [...all(".shot")];
+let now = 0;
+const view = n => { now = (n + shots.length) % shots.length; $("full").src = shots[now].src; };
+shots.forEach((img, i) => img.onclick = () => { view(i); $("viewer").showModal(); });
+$("prev").onclick = () => view(now - 1);
+$("next").onclick = () => view(now + 1);
+$("close").onclick = () => $("viewer").close();
 
 ["Small","Lettering","Geometric","Couple","Religious","Pet","Cover-up","Anime"].forEach(n => chip("cats", n, () => send(`Hi, I want a ${n} tattoo.`)));
 
@@ -161,7 +176,10 @@ $("preview").style.fontFamily = "'Dancing Script'";
 for (const [label, family] of Object.entries(fonts))
   chip("fonts", label, () => { chosen = label; $("preview").style.fontFamily = `'${family}'`; });
 $("word").oninput = e => $("preview").textContent = e.target.value || "Your word";
-$("sendWord").onclick = () => send(`Hi, I want "${$("preview").textContent}" in ${chosen} lettering.`);
+$("sendWord").onclick = () => send(`Hi, I want a ${$("type").value} tattoo: "${$("preview").textContent}" in ${chosen} lettering.`);
+
+const ideas = ["A tiny mountain line", "Your pet in fine line", "A loved one's initials", "A crescent moon and stars", "A single-line rose", "A meaningful date"];
+$("spinBtn").onclick = () => $("spin").textContent = ideas[Math.floor(Math.random() * ideas.length)];
 
 $("form").onsubmit = e => {
   e.preventDefault();
