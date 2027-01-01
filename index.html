@@ -29,10 +29,8 @@ header{--ink:#f5f5f5;--bg:#080808;color:var(--ink);min-height:90svh;display:flex
 @keyframes move{to{transform:translateX(-100%)}}
 .cut{height:260px;margin-top:70px;background:center/cover;filter:grayscale(1);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%)}
 section{max-width:720px;margin:auto;padding:30px 20px 0;scroll-margin-top:50px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.shot{width:100%;aspect-ratio:1;object-fit:cover;background:var(--card);border:2px solid #fff;box-shadow:0 0 8px #fff,0 0 20px #fff8;filter:grayscale(1);cursor:pointer}
-.shot:hover{filter:none}
-.light .shot{border-color:#000;box-shadow:none}
+#certs .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.shot{width:100%;aspect-ratio:4/3;object-fit:contain;cursor:zoom-in;background:#fff;padding:10px;border:6px solid #151515;border-radius:2px;outline:1px solid #777;box-shadow:0 14px 30px #000a}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
 input,select,textarea{width:100%;margin:7px 0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
@@ -45,6 +43,7 @@ dialog img{display:block;max-width:90vw;max-height:75vh;margin:auto}
 dialog button{color:#fff;border-color:#fff;margin:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;gap:10px;padding:10px;background:var(--bg);border-top:1px solid var(--line)}
 .bar a{flex:1;text-align:center}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 </style>
 </head>
 <body>
@@ -96,7 +95,7 @@ dialog button{color:#fff;border-color:#fff;margin:8px}
 
 <section>
 <h2>Good to know</h2>
-<details><summary>What is the price?</summary><p>Starts at ₹<span id="price"></span>, based on size and detail.</p></details>
+<details><summary>What is the price?</summary><p>Price: <span id="price"></span>.</p></details>
 <details><summary>How does booking work?</summary><p>Share your idea, approve the design and price, then pick a date.</p></details>
 <details><summary>Aftercare</summary><p>Follow your artist's instructions. Don't scratch or soak it. See a doctor for spreading redness, pus or fever.</p></details>
 <details><summary>Age limit?</summary><p>18 and above only.</p></details>
@@ -129,6 +128,7 @@ dialog button{color:#fff;border-color:#fff;margin:8px}
 <button id="prev">‹ Prev</button><button id="close">Close</button><button id="next">Next ›</button>
 </dialog>
 <div class="bar"><a class="btn" id="call">Call</a><a class="btn solid" id="chat">WhatsApp</a></div>
+<canvas id="snow"></canvas>
 
 <script>
 // ===== SETTINGS: edit only these =====
@@ -142,7 +142,8 @@ const REVIEW = "";  // real review only
 
 const $ = id => document.getElementById(id);
 const all = s => document.querySelectorAll(s);
-const send = t => location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const FULL = PHONE.length === 10 ? "91" + PHONE : PHONE;
+const send = t => location.href = `https://wa.me/${FULL}?text=${encodeURIComponent(t)}`;
 const chip = (box, label, action) => {
   const b = document.createElement("button");
   b.textContent = label;
@@ -154,8 +155,8 @@ all(".city").forEach(e => e.textContent = CITY);
 $("price").textContent = PRICE;
 if (OFFER) { $("offer").textContent = OFFER; $("offerBox").hidden = false; }
 if (REVIEW) { $("review").textContent = REVIEW; $("reviewBox").hidden = false; }
-$("call").href = `tel:+${PHONE}`;
-$("chat").href = `https://wa.me/${PHONE}`;
+$("call").href = `tel:+${FULL}`;
+$("chat").href = `https://wa.me/${FULL}`;
 $("theme").onclick = () => document.body.classList.toggle("light");
 
 all("section:not([hidden])").forEach((section, i) => {
@@ -200,6 +201,24 @@ $("ask").onclick = async () => {
     $("answer").textContent = "Couldn't connect. Please ask on WhatsApp.";
   }
 };
+
+const canvas = $("snow"), ctx = canvas.getContext("2d");
+const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+resize();
+addEventListener("resize", resize);
+const flakes = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 2.5 + 1, t: Math.random() * 7}));
+(function fall() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = document.body.classList.contains("light") ? "#8888" : "#fffc";
+  for (const f of flakes) {
+    f.y = (f.y + f.r * 0.00025) % 1;
+    f.t += 0.01;
+    ctx.beginPath();
+    ctx.arc(f.x * canvas.width + Math.sin(f.t) * 15, f.y * canvas.height, f.r, 0, 7);
+    ctx.fill();
+  }
+  requestAnimationFrame(fall);
+})();
 </script>
 </body>
 </html>
